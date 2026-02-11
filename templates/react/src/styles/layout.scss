@@ -1,0 +1,147 @@
+// ==================== Layout 布局样式 ====================
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// ========== Header ==========
+.layout-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background-color: var(--bg-color-overlay);
+  border-bottom: 1px solid var(--border-color-light);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+
+  h1 {
+    font-size: 18px;
+    color: var(--primary-color);
+    white-space: nowrap;
+    margin: 0;
+  }
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-btn,
+.theme-btn {
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-color);
+
+  &:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+  }
+}
+
+// ========== Body (Aside + Main) ==========
+.layout-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.layout-sidebar {
+  width: 220px;
+  background-color: var(--bg-color-overlay);
+  border-right: 1px solid var(--border-color-light);
+  transition: width var(--transition-duration);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  .sidebar-collapsed & {
+    width: 64px;
+  }
+}
+
+.nav-menu {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--border-radius);
+  color: var(--text-color-regular);
+  transition: all 0.2s;
+  margin-bottom: 2px;
+  cursor: pointer;
+  user-select: none;
+  text-decoration: none;
+
+  &:hover,
+  &.active {
+    background-color: var(--primary-color);
+    color: #fff;
+  }
+}
+
+.nav-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.sub-menu-title {
+  position: relative;
+
+  .arrow {
+    margin-left: auto;
+    font-size: 12px;
+    transition: transform 0.25s;
+
+    &.expanded {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.sub-menu-list {
+  overflow: hidden;
+}
+
+.layout-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  background-color: var(--bg-color-page);
+}
+

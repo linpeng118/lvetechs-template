@@ -1,0 +1,130 @@
+// ==================== 页面公共样式 ====================
+
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+
+    h2 {
+      font-size: 20px;
+      color: var(--text-color);
+    }
+  }
+}
+
+// 主按钮
+.btn-primary {
+  padding: 8px 20px;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+// 链接按钮
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &.danger {
+    color: var(--danger-color);
+  }
+}
+
+// 数据表格
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-color-overlay);
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--box-shadow-light);
+
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color-light);
+  }
+
+  th {
+    background-color: var(--bg-color-page);
+    color: var(--text-color-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--text-color-regular);
+  }
+
+  tbody tr {
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: var(--bg-color-page);
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+// 状态标签
+.status-active {
+  color: var(--success-color);
+  font-weight: 500;
+}
+
+.status-disabled {
+  color: var(--text-color-placeholder);
+  font-weight: 500;
+}
+
+// 卡片
+.page-card {
+  background: var(--bg-color-overlay);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  box-shadow: var(--box-shadow-light);
+  margin-bottom: 16px;
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-color-secondary);
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+  }
+
+  .empty-text {
+    font-size: 15px;
+  }
+}
+
