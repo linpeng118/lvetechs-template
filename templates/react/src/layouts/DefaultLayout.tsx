@@ -1,3 +1,8 @@
+/*
+ * @Author: linpeng
+ * @Date: 2026-02-11 10:55:43
+ * @Description: 
+ */
 import { Outlet } from 'react-router-dom'
 import { useAppStore } from '@/stores/app'
 import SidebarMenu from './components/SidebarMenu'
@@ -12,7 +17,7 @@ export default function DefaultLayout() {
       <header className="layout-header">
         <div className="header-left">
           <div className="logo">
-            <h1>{sidebarCollapsed ? '{{PROJECT_SHORT}}' : '{{PROJECT_NAME}}'}</h1>
+            <h1>{import.meta.env.VITE_APP_TITLE}</h1>
           </div>
           <button className="toggle-btn" onClick={toggleSidebar}>
             {sidebarCollapsed ? '☰' : '✕'}

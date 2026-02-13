@@ -1,13 +1,13 @@
 <script setup lang="ts">
   import { ref } from 'vue'
-
+  const title = computed(() => import.meta.env.VITE_APP_TITLE)
   const count = ref(0)
 </script>
 
 <template>
   <div class="home-page">
     <div class="welcome-card">
-      <h1>👋 欢迎使用 {{PROJECT_NAME}}</h1>
+      <h1>👋 欢迎使用 {{title}}</h1>
       <p>
         该模板集成了 Vue 3 + Vite + TypeScript + Vue Router + Pinia + Axios + TailwindCSS
         等常用工具和最佳实践。

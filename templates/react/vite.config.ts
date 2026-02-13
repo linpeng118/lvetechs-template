@@ -1,6 +1,11 @@
+/*
+ * @Author: linpeng
+ * @Date: 2026-02-11 10:54:48
+ * @Description: 
+ */
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from 'node:path'
+import path from 'path'
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -16,8 +21,7 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: 'http://localhost:8080',
-        changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/api/, '')
+        changeOrigin: true
       }
     }
   },

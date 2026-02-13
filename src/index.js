@@ -257,10 +257,24 @@ async function init() {
   const displayName = targetDir // 用户输入的项目名作为显示名
   const shortName = displayName.charAt(0).toUpperCase() // Logo 折叠时显示首字母
 
-  replaceInFiles(root, {
-    '{{PROJECT_NAME}}': displayName,
-    '{{PROJECT_SHORT}}': shortName
-  })
+  // replaceInFiles(root, {
+  //   '{{PROJECT_NAME}}': displayName,
+  //   '{{PROJECT_SHORT}}': shortName
+  // })
+
+  // 同时替换所有 .env* 文件
+const envFiles = ['.env', '.env.development', '.env.production']
+envFiles.forEach(envFile => {
+  const envPath = path.join(root, envFile)
+  if (fs.existsSync(envPath)) {
+    let content = fs.readFileSync(envPath, 'utf-8')
+    content = content.replace(
+      /VITE_APP_TITLE=.*/,
+      `VITE_APP_TITLE=${displayName}`
+    )
+    fs.writeFileSync(envPath, content)
+  }
+})
 
   // 输出完成信息
   const pkgInfo = pkgFromUserAgent(process.env.npm_config_user_agent)

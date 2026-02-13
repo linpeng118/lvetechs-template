@@ -2,7 +2,7 @@
   import { useAppStore } from '@/stores/app'
   import SidebarMenu from './components/SidebarMenu.vue'
   import { menuRoutes } from './menuConfig'
-
+  const title = computed(() => import.meta.env.VITE_APP_TITLE)
   const appStore = useAppStore()
 </script>
 
@@ -12,8 +12,7 @@
     <header class="layout-header">
       <div class="header-left">
         <div class="logo">
-        <h1 v-show="!appStore.sidebarCollapsed">{{PROJECT_NAME}}</h1>
-        <h1 v-show="appStore.sidebarCollapsed">{{PROJECT_SHORT}}</h1>
+        <h1 v-show="!appStore.sidebarCollapsed">{{title}}</h1>
         </div>
         <button class="toggle-btn" @click="appStore.toggleSidebar">
           {{ appStore.sidebarCollapsed ? '☰' : '✕' }}

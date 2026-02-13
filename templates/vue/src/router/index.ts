@@ -181,7 +181,7 @@ router.beforeEach((to, _from, next) => {
   // 设置页面标题
   const title = to.meta.title as string
   if (title) {
-    document.title = `${title} - ${import.meta.env.VITE_APP_TITLE || '{{PROJECT_NAME}}'}`
+    document.title = `${title} - ${import.meta.env.VITE_APP_TITLE}`
   }
 
   // 登录鉴权示例 (根据 meta.requireAuth)
