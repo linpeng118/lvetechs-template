@@ -7,22 +7,10 @@ const DefaultLayout = lazy(() => import('@/layouts/DefaultLayout'))
 
 // ==================== Layout 内页面 ====================
 const Home = lazy(() => import('@/views/home'))
-const About = lazy(() => import('@/views/about'))
 
 // 系统管理 (多级路由)
 const SystemUser = lazy(() => import('@/views/system/user'))
 const SystemUserDetail = lazy(() => import('@/views/system/user/detail'))
-const SystemRole = lazy(() => import('@/views/system/role'))
-const SystemMenu = lazy(() => import('@/views/system/menu'))
-const OperationLog = lazy(() => import('@/views/system/log/operation'))
-const LoginLog = lazy(() => import('@/views/system/log/login'))
-
-// ==================== 独立页面 (无 Layout) ====================
-const Login = lazy(() => import('@/views/login'))
-const Register = lazy(() => import('@/views/register'))
-const ResultSuccess = lazy(() => import('@/views/result/success'))
-const ResultFail = lazy(() => import('@/views/result/fail'))
-const DataScreen = lazy(() => import('@/views/screen'))
 
 // ==================== 错误页 ====================
 const Forbidden = lazy(() => import('@/views/error/403'))
@@ -63,39 +51,12 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, element: <Navigate to="/system/user" replace /> },
           { path: 'user', element: lazyLoad(SystemUser) },
-          { path: 'role', element: lazyLoad(SystemRole) },
-          { path: 'menu', element: lazyLoad(SystemMenu) },
-          // 三级路由: 系统管理 > 日志管理
-          {
-            path: 'log',
-            children: [
-              { index: true, element: <Navigate to="/system/log/operation" replace /> },
-              { path: 'operation', element: lazyLoad(OperationLog) },
-              { path: 'login', element: lazyLoad(LoginLog) }
-            ]
-          }
         ]
       },
-      // 关于
-      { path: 'about', element: lazyLoad(About) },
       // 详情页 (Layout 内但菜单隐藏)
       { path: 'user/detail/:id', element: lazyLoad(SystemUserDetail) }
     ]
   },
-
-  // ==================== 独立页面 (无 Layout) ====================
-  { path: '/login', element: lazyLoad(Login) },
-  { path: '/register', element: lazyLoad(Register) },
-  {
-    path: '/result',
-    children: [
-      { index: true, element: <Navigate to="/result/success" replace /> },
-      { path: 'success', element: lazyLoad(ResultSuccess) },
-      { path: 'fail', element: lazyLoad(ResultFail) }
-    ]
-  },
-  { path: '/screen', element: lazyLoad(DataScreen) },
-
   // ==================== 错误页 ====================
   { path: '/403', element: lazyLoad(Forbidden) },
   { path: '*', element: lazyLoad(NotFound) }

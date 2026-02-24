@@ -7,34 +7,34 @@
 <template>
   <div class="home-page">
     <div class="welcome-card">
-      <h1>👋 欢迎使用 {{title}}</h1>
+      <h1>欢迎使用 {{title}}</h1>
       <p>
         该模板集成了 Vue 3 + Vite + TypeScript + Vue Router + Pinia + Axios + TailwindCSS
         等常用工具和最佳实践。
       </p>
       <div class="features">
         <div class="feature-item">
-          <h3>⚡ Vite</h3>
+          <h3>Vite</h3>
           <p>下一代前端构建工具，极速开发体验</p>
         </div>
         <div class="feature-item">
-          <h3>🦾 TypeScript</h3>
+          <h3>TypeScript</h3>
           <p>强类型语言支持，提高代码质量</p>
         </div>
         <div class="feature-item">
-          <h3>🍍 Pinia</h3>
+          <h3>Pinia</h3>
           <p>轻量灵活的状态管理方案</p>
         </div>
         <div class="feature-item">
-          <h3>🧭 Vue Router</h3>
+          <h3>Vue Router</h3>
           <p>官方路由管理，支持懒加载</p>
         </div>
         <div class="feature-item">
-          <h3>📦 Auto Import</h3>
+          <h3>Auto Import</h3>
           <p>API 和组件自动按需导入</p>
         </div>
         <div class="feature-item">
-          <h3>🎨 TailwindCSS</h3>
+          <h3>TailwindCSS</h3>
           <p>即时按需原子化 CSS 引擎</p>
         </div>
       </div>

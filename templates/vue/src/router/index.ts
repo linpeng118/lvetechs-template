@@ -32,7 +32,7 @@ const layoutRoutes: RouteRecordRaw = {
       path: 'home',
       name: 'Home',
       component: () => import('@/views/home/index.vue'),
-      meta: { title: '首页', icon: '🏠', requireAuth: true }
+      meta: { title: '首页', icon: '', requireAuth: true }
     },
 
     // ---------- 系统管理 (多级路由示例) ----------
@@ -40,56 +40,15 @@ const layoutRoutes: RouteRecordRaw = {
       path: 'system',
       name: 'System',
       redirect: '/system/user',
-      meta: { title: '系统管理', icon: '⚙️' },
+      meta: { title: '系统管理', icon: '' },
       children: [
         {
           path: 'user',
           name: 'SystemUser',
           component: () => import('@/views/system/user/index.vue'),
-          meta: { title: '用户管理', icon: '👤', requireAuth: true }
-        },
-        {
-          path: 'role',
-          name: 'SystemRole',
-          component: () => import('@/views/system/role/index.vue'),
-          meta: { title: '角色管理', icon: '🔑', requireAuth: true }
-        },
-        {
-          path: 'menu',
-          name: 'SystemMenu',
-          component: () => import('@/views/system/menu/index.vue'),
-          meta: { title: '菜单管理', icon: '📋', requireAuth: true }
-        },
-        // 三级路由示例: 系统管理 > 日志管理 > 操作日志 / 登录日志
-        {
-          path: 'log',
-          name: 'SystemLog',
-          redirect: '/system/log/operation',
-          meta: { title: '日志管理', icon: '📝' },
-          children: [
-            {
-              path: 'operation',
-              name: 'OperationLog',
-              component: () => import('@/views/system/log/operation.vue'),
-              meta: { title: '操作日志', requireAuth: true }
-            },
-            {
-              path: 'login',
-              name: 'LoginLog',
-              component: () => import('@/views/system/log/login.vue'),
-              meta: { title: '登录日志', requireAuth: true }
-            }
-          ]
+          meta: { title: '用户管理', icon: '', requireAuth: true }
         }
       ]
-    },
-
-    // ---------- 关于页 ----------
-    {
-      path: 'about',
-      name: 'About',
-      component: () => import('@/views/about/index.vue'),
-      meta: { title: '关于', icon: 'ℹ️' }
     },
 
     // ---------- 详情页 (Layout 内但菜单隐藏) ----------
@@ -101,49 +60,6 @@ const layoutRoutes: RouteRecordRaw = {
     }
   ]
 }
-
-// ==================== 独立页面 (无 Layout) ====================
-const standaloneRoutes: RouteRecordRaw[] = [
-  {
-    path: '/login',
-    name: 'Login',
-    component: () => import('@/views/login/index.vue'),
-    meta: { title: '登录' }
-  },
-  {
-    path: '/register',
-    name: 'Register',
-    component: () => import('@/views/register/index.vue'),
-    meta: { title: '注册' }
-  },
-  // 独立结果页 (不带侧边栏，全屏展示)
-  {
-    path: '/result',
-    name: 'Result',
-    redirect: '/result/success',
-    children: [
-      {
-        path: 'success',
-        name: 'ResultSuccess',
-        component: () => import('@/views/result/success.vue'),
-        meta: { title: '操作成功' }
-      },
-      {
-        path: 'fail',
-        name: 'ResultFail',
-        component: () => import('@/views/result/fail.vue'),
-        meta: { title: '操作失败' }
-      }
-    ]
-  },
-  // 独立大屏页面示例
-  {
-    path: '/screen',
-    name: 'DataScreen',
-    component: () => import('@/views/screen/index.vue'),
-    meta: { title: '数据大屏' }
-  }
-]
 
 // ==================== 错误页 ====================
 const errorRoutes: RouteRecordRaw[] = [
@@ -164,7 +80,6 @@ const errorRoutes: RouteRecordRaw[] = [
 // ==================== 合并所有路由 ====================
 const routes: RouteRecordRaw[] = [
   layoutRoutes,
-  ...standaloneRoutes,
   ...errorRoutes
 ]
 

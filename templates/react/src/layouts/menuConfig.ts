@@ -24,49 +24,19 @@ export const menuRoutes: MenuItem[] = [
   {
     path: '/home',
     title: '首页',
-    icon: '🏠'
+    icon: ''
   },
   {
     path: '/system',
     title: '系统管理',
-    icon: '⚙️',
+    icon: '',
     children: [
       {
         path: '/system/user',
         title: '用户管理',
-        icon: '👤'
+        icon: ''
       },
-      {
-        path: '/system/role',
-        title: '角色管理',
-        icon: '🔑'
-      },
-      {
-        path: '/system/menu',
-        title: '菜单管理',
-        icon: '📋'
-      },
-      {
-        path: '/system/log',
-        title: '日志管理',
-        icon: '📝',
-        children: [
-          {
-            path: '/system/log/operation',
-            title: '操作日志'
-          },
-          {
-            path: '/system/log/login',
-            title: '登录日志'
-          }
-        ]
-      }
     ]
-  },
-  {
-    path: '/about',
-    title: '关于',
-    icon: 'ℹ️'
   }
 ]
 
