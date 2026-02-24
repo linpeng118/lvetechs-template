@@ -35,6 +35,9 @@ interface NotificationState {
 
   // 示例数据
   initSampleData: () => void
+
+  // API 相关
+  fetchNotifications: () => Promise<void>
 }
 
 export const useNotificationStore = create<NotificationState>()(
@@ -103,18 +106,33 @@ export const useNotificationStore = create<NotificationState>()(
           type: 'info',
           category: '系统'
         })
-        add({
-          title: '订单提醒',
-          content: '您有新的订单待处理',
-          type: 'warning',
-          category: '订单'
-        })
-        add({
-          title: '操作成功',
-          content: '数据保存成功',
-          type: 'success',
-          category: '操作'
-        })
+      },
+
+      fetchNotifications: async () => {
+        try {
+          // 动态导入避免循环依赖
+          const { getNotificationsApi } = await import('@/api/notification')
+          const response = await getNotificationsApi({ unreadOnly: false, pageSize: 20 })
+          if (response.data) {
+            // 合并新消息（实际项目中需要去重逻辑）
+            const existingIds = new Set(get().notifications.map((n) => n.id))
+            response.data.list.forEach((item) => {
+              if (!existingIds.has(item.id)) {
+                get().addNotification({
+                  title: item.title,
+                  content: item.content,
+                  type: item.type,
+                  category: item.category,
+                  actionUrl: item.actionUrl
+                })
+              }
+            })
+          }
+        } catch (error) {
+          console.error('获取消息失败:', error)
+          // 如果 API 失败，使用示例数据
+          get().initSampleData()
+        }
       }
     }),
     {

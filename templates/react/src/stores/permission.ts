@@ -138,16 +138,6 @@ export const usePermissionStore = create<PermissionState>()(
       getPermissionConfig: (permission) =>
         get().allPermissions.find((p) => p.permission === permission),
 
-      getPermissionsByModule: () => {
-        const grouped: Record<string, PermissionConfig[]> = {}
-        get().allPermissions.forEach((permission) => {
-          const module = permission.module || '其他'
-          if (!grouped[module]) grouped[module] = []
-          grouped[module].push(permission)
-        })
-        return grouped
-      },
-
       addPermission: (permission) =>
         set((state) => {
           if (state.allPermissions.some((p) => p.permission === permission.permission)) {

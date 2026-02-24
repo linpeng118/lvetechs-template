@@ -1,6 +1,6 @@
 {
   "name": "@lvetechs/create-app",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "快速创建 Vue 3 / React 18 项目的脚手架工具",
   "type": "module",
   "bin": {

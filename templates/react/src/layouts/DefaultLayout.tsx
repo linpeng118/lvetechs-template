@@ -7,6 +7,7 @@ import { Outlet } from 'react-router-dom'
 import { useAppStore } from '@/stores/app'
 import SidebarMenu from './components/SidebarMenu'
 import { menuRoutes } from './menuConfig'
+import NotificationButton from '@/components/NotificationButton'
 
 export default function DefaultLayout() {
   const { sidebarCollapsed, toggleSidebar, theme, setTheme } = useAppStore()
@@ -24,6 +25,7 @@ export default function DefaultLayout() {
           </button>
         </div>
         <div className="header-right">
+          <NotificationButton />
           <button
             className="theme-btn"
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}

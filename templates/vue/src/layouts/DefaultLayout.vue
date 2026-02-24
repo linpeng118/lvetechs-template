@@ -2,6 +2,7 @@
   import { useAppStore } from '@/stores/app'
   import SidebarMenu from './components/SidebarMenu.vue'
   import { menuRoutes } from './menuConfig'
+  import NotificationButton from '@/components/NotificationButton/index.vue'
   const title = computed(() => import.meta.env.VITE_APP_TITLE)
   const appStore = useAppStore()
 </script>
@@ -19,6 +20,7 @@
         </button>
       </div>
       <div class="header-right">
+        <NotificationButton />
         <button
           class="theme-btn"
           @click="appStore.setTheme(appStore.theme === 'light' ? 'dark' : 'light')"

@@ -1,4 +1,4 @@
-import { useState, useCallback, ChangeEvent, FormEvent } from 'react'
+import { useState, useCallback, ChangeEvent } from 'react'
 
 export type FormErrors<T> = Partial<Record<keyof T, string>>
 
@@ -49,7 +49,7 @@ export function useForm<T extends Record<string, any>>({
         const nextErrors = validate(values)
         setErrors(nextErrors)
         const hasError = Object.values(nextErrors).some(Boolean)
-        if (hasError) return false;  
+        if (hasError) return
       }
 
       if (!onSubmit) return

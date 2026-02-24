@@ -130,18 +130,34 @@ export const useNotificationStore = defineStore(
           type: 'info',
           category: '系统'
         })
-        addNotification({
-          title: '订单提醒',
-          content: '您有新的订单待处理',
-          type: 'warning',
-          category: '订单'
-        })
-        addNotification({
-          title: '操作成功',
-          content: '数据保存成功',
-          type: 'success',
-          category: '操作'
-        })
+      }
+    }
+
+    // 从 API 获取消息
+    async function fetchNotifications() {
+      try {
+        // 动态导入避免循环依赖
+        const { getNotificationsApi } = await import('@/api/notification')
+        const response = await getNotificationsApi({ unreadOnly: false, pageSize: 20 })
+        if (response.data) {
+          // 合并新消息（实际项目中需要去重逻辑）
+          const existingIds = new Set(notifications.value.map((n) => n.id))
+          response.data.list.forEach((item) => {
+            if (!existingIds.has(item.id)) {
+              addNotification({
+                title: item.title,
+                content: item.content,
+                type: item.type,
+                category: item.category,
+                actionUrl: item.actionUrl
+              })
+            }
+          })
+        }
+      } catch (error) {
+        console.error('获取消息失败:', error)
+        // 如果 API 失败，使用示例数据
+        initSampleData()
       }
     }
 
@@ -160,7 +176,8 @@ export const useNotificationStore = defineStore(
       getUnreadNotifications,
       getNotificationsByType,
       getNotificationsByCategory,
-      initSampleData
+      initSampleData,
+      fetchNotifications
     }
   },
   {
