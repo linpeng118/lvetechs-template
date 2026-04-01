@@ -30,6 +30,12 @@ const FRAMEWORKS = [
     display: 'React 18',
     color: cyan,
     description: 'React 18 + Vite + TypeScript + React Router + Zustand + Axios + TailwindCSS'
+  },
+  {
+    name: 'next',
+    display: 'Next.js 15',
+    color: magenta,
+    description: 'Next.js 15 + App Router + TypeScript + Zustand + Axios + TailwindCSS + i18n + @lvetechs/ui-lib'
   }
 ]
 
@@ -41,6 +47,9 @@ const FEATURES = {
   react: [
     { name: 'eslint', display: 'ESLint + Prettier', default: true },
     { name: 'husky', display: 'Husky + lint-staged (Git Hooks)', default: false }
+  ],
+  next: [
+    { name: 'eslint', display: 'ESLint + Prettier', default: true }
   ]
 }
 
