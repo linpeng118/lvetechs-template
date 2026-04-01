@@ -1,0 +1,10 @@
+{
+  "/[locale]/cart/page": "app/[locale]/cart/page.js",
+  "/[locale]/checkout/page": "app/[locale]/checkout/page.js",
+  "/[locale]/page": "app/[locale]/page.js",
+  "/[locale]/product/[slug]/page": "app/[locale]/product/[slug]/page.js",
+  "/[locale]/user/page": "app/[locale]/user/page.js",
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js"
+}

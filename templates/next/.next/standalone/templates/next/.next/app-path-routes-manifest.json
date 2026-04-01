@@ -1,0 +1,10 @@
+{
+  "/[locale]/cart/page": "/[locale]/cart",
+  "/[locale]/checkout/page": "/[locale]/checkout",
+  "/[locale]/page": "/[locale]",
+  "/[locale]/product/[slug]/page": "/[locale]/product/[slug]",
+  "/[locale]/user/page": "/[locale]/user",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/favicon.ico/route": "/favicon.ico"
+}
